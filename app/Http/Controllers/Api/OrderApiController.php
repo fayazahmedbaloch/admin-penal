@@ -3,77 +3,202 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreOrderRequest;
 use App\Models\Order;
-use App\Services\OrderService;
+use App\Models\Design;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\Rule;
 
 class OrderApiController extends Controller
 {
-    public function __construct(protected OrderService $orderService) {}
-
     public function index(): JsonResponse
     {
-        $orders = Order::where('status', '!=', 'cancelled')
+        $orders = Order::with(['design', 'statusHistories'])
             ->latest()
-            ->paginate(20);
+            ->get();
 
         return response()->json([
             'success' => true,
+            'message' => 'Orders fetched successfully',
             'data' => $orders,
         ]);
     }
 
-    public function show(Order $order): JsonResponse
+    public function create(Request $request): JsonResponse
     {
+        $validated = $request->validate([
+            'customer_name' => 'required|string|max:150',
+            'phone_number' => 'required|string|max:30',
+
+            'product_type' => 'required|string|max:100',
+            'product_size' => 'nullable|string|max:100',
+
+            'design_id' => 'required|integer|exists:designs,id',
+
+            'color_1' => 'nullable|string|max:100',
+            'color_2' => 'nullable|string|max:100',
+
+            'name_on_product' => 'nullable|string|max:150',
+            'special_instructions' => 'nullable|string|max:1000',
+        ]);
+
+        $design = Design::findOrFail($validated['design_id']);
+
+        $order = Order::create([
+            'order_number' => Order::generateOrderNumber(),
+
+            'customer_name' => $validated['customer_name'],
+            'phone_number' => $validated['phone_number'],
+
+            'product_type' => $validated['product_type'],
+            'product_size' => $validated['product_size'] ?? null,
+
+            'design_id' => $design->id,
+
+            'color_1' => $validated['color_1'] ?? null,
+            'color_2' => $validated['color_2'] ?? null,
+
+            'name_on_product' => $validated['name_on_product'] ?? null,
+            'special_instructions' => $validated['special_instructions'] ?? null,
+
+            'status' => 'pending',
+            'created_by' => null,
+        ]);
+
+        // Status history insert
+        $this->createStatusHistory(
+            orderId: $order->id,
+            oldStatus: null,
+            newStatus: 'pending',
+            notes: 'Order created from mobile app',
+            changedBy: null
+        );
+
+        $order->load('design');
+
         return response()->json([
             'success' => true,
-            'data' => $order->load('design', 'statusHistories'),
-        ]);
+            'message' => 'Order created successfully',
+            'data' => $order,
+        ], 201);
     }
 
-    public function create(StoreOrderRequest $request): JsonResponse
+    public function show(Order $order): JsonResponse
     {
-        try {
-            $order = $this->orderService->createOrder($request->validated());
+        $order->load(['design', 'statusHistories', 'smsLogs']);
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Order created successfully',
-                'order_id' => $order->id,
-                'order_number' => $order->order_number,
-                'data' => $order,
-            ], 201);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to create order',
-                'error' => $e->getMessage(),
-            ], 500);
-        }
+        return response()->json([
+            'success' => true,
+            'message' => 'Order detail fetched successfully',
+            'data' => $order,
+        ]);
     }
 
     public function updateStatus(Request $request, Order $order): JsonResponse
     {
-        $request->validate([
-            'status' => 'required|in:pending,in_production,completed,picked_up,cancelled',
+        $validated = $request->validate([
+            'status' => [
+                'required',
+                'string',
+                Rule::in([
+                    'pending',
+                    'in_production',
+                    'completed',
+                    'picked_up',
+                    'cancelled',
+                ]),
+            ],
+            'notes' => 'nullable|string|max:1000',
         ]);
 
-        try {
-            $this->orderService->updateOrderStatus($order, $request->status);
+        $oldStatus = $order->status;
+        $newStatus = $validated['status'];
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Order status updated',
-                'data' => $order->fresh(),
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to update status',
-                'error' => $e->getMessage(),
-            ], 500);
+        $updateData = [
+            'status' => $newStatus,
+        ];
+
+        if ($newStatus === 'in_production' && empty($order->started_at)) {
+            $updateData['started_at'] = now();
         }
+
+        if ($newStatus === 'completed' && empty($order->completed_at)) {
+            $updateData['completed_at'] = now();
+        }
+
+        if ($newStatus === 'picked_up' && empty($order->picked_up_at)) {
+            $updateData['picked_up_at'] = now();
+        }
+
+        $order->update($updateData);
+
+        // Status history insert
+        $this->createStatusHistory(
+            orderId: $order->id,
+            oldStatus: $oldStatus,
+            newStatus: $newStatus,
+            notes: $validated['notes'] ?? null,
+            changedBy: auth()->id()
+        );
+
+        $order->load(['design', 'statusHistories']);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Order status updated successfully',
+            'data' => $order,
+        ]);
+    }
+
+    private function createStatusHistory(
+        int $orderId,
+        ?string $oldStatus,
+        string $newStatus,
+        ?string $notes = null,
+        $changedBy = null
+    ): void {
+        if (!Schema::hasTable('order_status_histories')) {
+            return;
+        }
+
+        $data = [
+            'order_id' => $orderId,
+        ];
+
+        if (Schema::hasColumn('order_status_histories', 'old_status')) {
+            $data['old_status'] = $oldStatus;
+        }
+
+        if (Schema::hasColumn('order_status_histories', 'new_status')) {
+            $data['new_status'] = $newStatus;
+        }
+
+        if (Schema::hasColumn('order_status_histories', 'status')) {
+            $data['status'] = $newStatus;
+        }
+
+        if (Schema::hasColumn('order_status_histories', 'notes')) {
+            $data['notes'] = $notes;
+        }
+
+        if (Schema::hasColumn('order_status_histories', 'changed_by')) {
+            $data['changed_by'] = $changedBy;
+        }
+
+        if (Schema::hasColumn('order_status_histories', 'created_by')) {
+            $data['created_by'] = $changedBy;
+        }
+
+        if (Schema::hasColumn('order_status_histories', 'created_at')) {
+            $data['created_at'] = now();
+        }
+
+        if (Schema::hasColumn('order_status_histories', 'updated_at')) {
+            $data['updated_at'] = now();
+        }
+
+        DB::table('order_status_histories')->insert($data);
     }
 }
