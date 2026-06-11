@@ -22,7 +22,7 @@ class OrderController extends Controller
 
     public function index(Request $request): View
     {
-        $query = Order::query();
+        $query = Order::with('design');
 
         // Filter by status
         if ($request->filled('status')) {
@@ -38,6 +38,7 @@ class OrderController extends Controller
         if ($request->filled('start_date')) {
             $query->whereDate('created_at', '>=', $request->start_date);
         }
+
         if ($request->filled('end_date')) {
             $query->whereDate('created_at', '<=', $request->end_date);
         }
@@ -45,6 +46,7 @@ class OrderController extends Controller
         // Search by order number, customer name, or phone
         if ($request->filled('search')) {
             $search = $request->search;
+
             $query->where(function ($q) use ($search) {
                 $q->where('order_number', 'like', "%{$search}%")
                     ->orWhere('customer_name', 'like', "%{$search}%")
@@ -53,6 +55,7 @@ class OrderController extends Controller
         }
 
         $orders = $query->latest()->paginate(15);
+
         $designs = Design::active()->get();
 
         return view('admin.orders.index', compact('orders', 'designs'));
@@ -97,7 +100,7 @@ class OrderController extends Controller
     public function store(StoreOrderRequest $request): RedirectResponse
     {
         $this->authorize('create', Order::class);
-        
+
         $order = $this->orderService->createOrder($request->validated());
 
         return redirect()->route('admin.orders.show', $order)
@@ -108,7 +111,7 @@ class OrderController extends Controller
     {
         $statusHistories = $order->statusHistories;
         $smsLogs = $order->smsLogs;
-        
+
         return view('admin.orders.show', compact('order', 'statusHistories', 'smsLogs'));
     }
 
@@ -121,7 +124,7 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, Order $order): RedirectResponse
     {
         $this->authorize('update', $order);
-        
+
         $order->update($request->validated());
 
         return redirect()->route('admin.orders.show', $order)
@@ -131,7 +134,7 @@ class OrderController extends Controller
     public function destroy(Order $order): RedirectResponse
     {
         $this->authorize('delete', $order);
-        
+
         $order->delete();
 
         return redirect()->route('admin.orders.index')

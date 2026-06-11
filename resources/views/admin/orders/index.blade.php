@@ -63,6 +63,7 @@
                 <thead class="table-light">
                     <tr>
                         <th>Order #</th>
+                        <th>Design Image</th>
                         <th>Customer</th>
                         <th>Phone</th>
                         <th>Product</th>
@@ -75,6 +76,15 @@
                     @forelse($orders as $order)
                     <tr>
                         <td><strong>{{ $order->order_number }}</strong></td>
+                        <td>
+                            @if($order->design && $order->design->image)
+                                <img src="{{ asset('public/' . $order->design->image) }}"
+                                    alt="{{ $order->design->title }}"
+                                    style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+                            @else
+                                <span>No Image</span>
+                            @endif
+                        </td>
                         <td>{{ $order->customer_name }}</td>
                         <td>{{ $order->phone_number }}</td>
                         <td>{{ $order->product_type }} ({{ $order->product_size }})</td>
