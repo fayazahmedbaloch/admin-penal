@@ -46,7 +46,7 @@
 
                         @if($design->image)
                         <div class="mb-3">
-                            <img src="{{ asset('public/' . $design->image) }}" alt="{{ $design->title }}" style="max-width: 200px;">
+                            <img src="{{ asset( $design->image) }}" alt="{{ $design->title }}" style="max-width: 200px;">
                         </div>
                         @endif
 

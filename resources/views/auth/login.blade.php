@@ -382,8 +382,8 @@
                 <div class="brand-box">
                     <div class="brand-logo">AB</div>
                     <div class="brand-text">
-                        <h3>AirBrush Admin</h3>
-                        <p>Custom Order Management System</p>
+                        <img src="{{ asset('logo.png') }}" alt="AirBrush Admin Logo" width="200px" height="80">
+
                     </div>
                 </div>
 
@@ -428,7 +428,7 @@
                 <div class="login-card">
                     <div class="login-header">
                         <div class="login-avatar">AB</div>
-                        <h4>Admin Login</h4>
+                        <h4>Login to Dashboard</h4>
                         <p>Please sign in to continue to your dashboard.</p>
                     </div>
 

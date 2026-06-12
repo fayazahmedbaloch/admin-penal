@@ -78,7 +78,7 @@
                         <td><strong>{{ $order->order_number }}</strong></td>
                         <td>
                             @if($order->design && $order->design->image)
-                                <img src="{{ asset('public/' . $order->design->image) }}"
+                                <img src="{{ asset( $order->design->image) }}"
                                     alt="{{ $order->design->title }}"
                                     style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
                             @else

@@ -32,7 +32,7 @@
                     <tr>
                         <td>
                             @if($design->image)
-                                <img src="{{ asset('public/' . $design->image) }}" alt="{{ $design->title }}" style="width:60px;height:auto;border-radius:4px;">
+                                <img src="{{ asset($design->image) }}" alt="{{ $design->title }}" style="width:60px;height:auto;border-radius:4px;">
                             @else
                                 <span class="text-muted">-</span>
                             @endif

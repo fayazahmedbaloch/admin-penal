@@ -502,8 +502,7 @@
                 <a href="{{ url('/') }}" class="brand">
                     <div class="brand-icon">AB</div>
                     <div class="brand-text">
-                        <strong>AirBrush Admin</strong>
-                        <span>Custom Order Management System</span>
+                        <img src="{{ asset('logo.png') }}" alt="AirBrush Admin Logo" width="200px" height="80">
                     </div>
                 </a>
 
