@@ -515,7 +515,7 @@
                             </a>
                         @else
                             <a href="{{ route('login') }}" class="btn btn-login">
-                                Staff Login
+                                 Login
                             </a>
 
                             @if (Route::has('register'))
