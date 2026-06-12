@@ -12,6 +12,7 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
+                        <th>#</th>
                         <th>Name</th>
                         <th>Type</th>
                         <th>Status</th>
@@ -21,6 +22,7 @@
                 <tbody>
                     @forelse($categories as $cat)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td>{{ $cat->name }}</td>
                         <td>{{ $cat->type }}</td>
                         <td><span class="badge bg-{{ $cat->is_active ? 'success' : 'danger' }}">{{ $cat->is_active ? 'Active' : 'Inactive' }}</span></td>
@@ -35,7 +37,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="text-center text-muted py-4">No categories</td>
+                        <td colspan="5" class="text-center text-muted py-4">No categories</td>
                     </tr>
                     @endforelse
                 </tbody>

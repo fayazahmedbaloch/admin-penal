@@ -509,7 +509,7 @@
                 @if (Route::has('login'))
                     <nav class="nav-actions">
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="btn btn-primary">
+                            <a href="{{ url('/admin/dashboard') }}" class="btn btn-primary">
                                 Open Dashboard
                             </a>
                         @else
@@ -547,7 +547,7 @@
 
                     <div class="hero-actions">
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="btn btn-primary btn-large">
+                            <a href="{{ url('/admin/dashboard') }}" class="btn btn-primary btn-large">
                                 Go to Dashboard
                             </a>
                         @else

@@ -32,19 +32,19 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'roles' => 'required|array',
-            'roles.*' => 'exists:roles,id',
+            'role_id' => 'required|exists:roles,id',
         ]);
+
+        $role = Role::findOrFail($request->role_id);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role_id' => $role->id,
         ]);
 
-        // Convert role IDs to role names
-        $roleNames = Role::whereIn('id', $request->roles)->pluck('name')->toArray();
-        $user->syncRoles($roleNames);
+        $user->syncRoles([$role->name]);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'User created successfully');
@@ -63,13 +63,15 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
-            'roles' => 'required|array',
-            'roles.*' => 'exists:roles,id',
+            'role_id' => 'required|exists:roles,id',
         ]);
+
+        $role = Role::findOrFail($request->role_id);
 
         $user->update([
             'name' => $request->name,
             'email' => $request->email,
+            'role_id' => $role->id,
         ]);
 
         if ($request->filled('password')) {
@@ -79,8 +81,16 @@ class UserController extends Controller
             $user->update(['password' => Hash::make($request->password)]);
         }
 
-        // Convert role IDs to role names
-        $roleNames = Role::whereIn('id', $request->roles)->pluck('name')->toArray();
+        $user->syncRoles([$role->name]);
+
+        if ($request->filled('password')) {
+            $request->validate([
+                'password' => 'required|string|min:8|confirmed',
+            ]);
+            $user->update(['password' => Hash::make($request->password)]);
+        }
+
+        // Sync all roles
         $user->syncRoles($roleNames);
 
         return redirect()->route('admin.users.index')

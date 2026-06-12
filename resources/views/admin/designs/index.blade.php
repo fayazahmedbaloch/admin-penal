@@ -17,6 +17,7 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
+                        <th>#</th>
                         <th>Image</th>
                         <th>Title</th>
                         <th>Category</th>
@@ -30,6 +31,7 @@
                 <tbody>
                     @forelse($designs as $design)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td>
                             @if($design->image)
                                 <img src="{{ asset($design->image) }}" alt="{{ $design->title }}" style="width:60px;height:auto;border-radius:4px;">
@@ -54,7 +56,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted py-4">No designs found</td>
+                        <td colspan="9" class="text-center text-muted py-4">No designs found</td>
                     </tr>
                     @endforelse
                 </tbody>

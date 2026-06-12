@@ -21,6 +21,15 @@ class OrderStatusHistory extends Model
         'created_at' => 'datetime',
     ];
 
+    protected static function booted(): void
+    {
+        static::creating(function (self $history) {
+            if (!$history->created_at) {
+                $history->created_at = now();
+            }
+        });
+    }
+
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);

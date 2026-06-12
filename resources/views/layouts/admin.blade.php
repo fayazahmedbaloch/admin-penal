@@ -578,6 +578,9 @@
                 grid-column: 1 / -1;
             }
         }
+        table{
+            text-align: center;
+        }
     </style>
 
     @yield('styles')
@@ -617,15 +620,30 @@
 
             @if(Auth::user()->hasRole('Administrator') || Auth::user()->can('view designs'))
                 <li class="nav-item">
-                    <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.designs') || str_starts_with(Route::currentRouteName(), 'admin.design-categories')) active @endif" href="{{ route('admin.designs.index') }}">
-                        <i class="bi bi-palette"></i>
-                        <span>Design Manager</span>
+                    <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.designs') || str_starts_with(Route::currentRouteName(), 'admin.design-categories') || str_starts_with(Route::currentRouteName(), 'admin.product-sizes') || str_starts_with(Route::currentRouteName(), 'admin.colors')) active @endif" href="{{ route('admin.designs.index') }}">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Product Catalog</span>
                     </a>
 
                     <div class="submenu">
                         <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.design-categories')) active @endif" href="{{ route('admin.design-categories.index') }}">
                             <i class="bi bi-list-ul"></i>
                             <span>Design Categories</span>
+                        </a>
+
+                        <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.product-sizes')) active @endif" href="{{ route('admin.product-sizes.index') }}">
+                            <i class="bi bi-arrows-expand"></i>
+                            <span>Product Sizes</span>
+                        </a>
+
+                        <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.designs')) active @endif" href="{{ route('admin.designs.index') }}">
+                            <i class="bi bi-palette"></i>
+                            <span>Style Gallery</span>
+                        </a>
+
+                        <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.colors')) active @endif" href="{{ route('admin.colors.index') }}">
+                            <i class="bi bi-droplet"></i>
+                            <span>Colors</span>
                         </a>
                     </div>
                 </li>

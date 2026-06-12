@@ -11,11 +11,12 @@
         <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead class="table-light">
-                    <tr><th>Name</th><th>Email</th><th>Roles</th><th>Actions</th></tr>
+                    <tr><th>#</th><th>Name</th><th>Email</th><th>Roles</th><th>Actions</th></tr>
                 </thead>
                 <tbody>
                     @forelse($users as $user)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td>{{ $user->name }}</td>
                         <td>{{ $user->email }}</td>
                         <td>
@@ -33,7 +34,7 @@
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="4" class="text-center py-4">No users</td></tr>
+                    <tr><td colspan="5" class="text-center py-4">No users</td></tr>
                     @endforelse
                 </tbody>
             </table>

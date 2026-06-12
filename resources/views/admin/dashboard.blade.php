@@ -63,6 +63,7 @@
                     <table class="table table-hover mb-0">
                         <thead>
                             <tr>
+                                <th>#</th>
                                 <th>Order #</th>
                                 <th>Customer</th>
                                 <th>Product</th>
@@ -76,6 +77,7 @@
                         <tbody>
                             @forelse($productionQueue ?? collect() as $order)
                             <tr>
+                                <td>{{ $loop->iteration }}</td>
                                 <td><strong>{{ $order->order_number }}</strong></td>
                                 <td>{{ $order->customer_name }}</td>
                                 <td>{{ $order->product_type }}</td>
@@ -89,7 +91,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="8" class="text-center text-muted py-4">No active production orders</td>
+                                <td colspan="9" class="text-center text-muted py-4">No active production orders</td>
                             </tr>
                             @endforelse
                         </tbody>
@@ -137,6 +139,7 @@
                     <table class="table table-hover mb-0">
                         <thead>
                             <tr>
+                                <th>#</th>
                                 <th>Order #</th>
                                 <th>Customer</th>
                                 <th>Status</th>
@@ -146,6 +149,7 @@
                         <tbody>
                             @forelse($recentOrders ?? collect() as $order)
                             <tr>
+                                <td>{{ $loop->iteration }}</td>
                                 <td><strong>{{ $order->order_number }}</strong></td>
                                 <td>{{ $order->customer_name }}</td>
                                 <td>@include('admin.partials.status-badge', ['status'=>$order->status])</td>
@@ -153,7 +157,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="4" class="text-center text-muted py-4">No recent orders</td>
+                                <td colspan="5" class="text-center text-muted py-4">No recent orders</td>
                             </tr>
                             @endforelse
                         </tbody>

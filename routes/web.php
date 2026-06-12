@@ -47,6 +47,7 @@ Route::middleware('auth')->group(function () {
         // Labels
         Route::prefix('orders')->name('orders.')->group(function () {
             Route::get('/{order}/label', [LabelController::class, 'show'])->name('label');
+            Route::get('/{order}/label/download', [LabelController::class, 'download'])->name('label.download');
         });
 
         // Production Queue
@@ -65,6 +66,12 @@ Route::middleware('auth')->group(function () {
         // Design Categories
         Route::resource('design-categories', DesignCategoryController::class);
         Route::post('design-categories/{designCategory}/toggle-active', [DesignCategoryController::class, 'toggleActive'])->name('design-categories.toggle-active');
+
+        // Product Sizes
+        Route::resource('product-sizes', App\Http\Controllers\Admin\ProductSizeController::class)->except(['show']);
+
+        // Colors
+        Route::resource('colors', App\Http\Controllers\Admin\ColorController::class)->except(['show']);
 
         // SMS
         Route::prefix('sms')->name('sms.')->group(function () {

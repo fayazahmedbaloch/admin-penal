@@ -30,14 +30,14 @@
                             <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required>
                         </div>
                         <div class="mb-3">
-                            <label for="roles" class="form-label">Roles <span class="text-danger">*</span></label>
-                            <select class="form-select @error('roles') is-invalid @enderror" id="roles" name="roles[]" multiple required>
+                            <label for="role_id" class="form-label">Role <span class="text-danger">*</span></label>
+                            <select class="form-select @error('role_id') is-invalid @enderror" id="role_id" name="role_id" required>
+                                <option value="">Select Role</option>
                                 @foreach($roles as $role)
-                                <option value="{{ $role->id }}">{{ $role->name }}</option>
+                                <option value="{{ $role->id }}" @selected(old('role_id') == $role->id)>{{ $role->name }}</option>
                                 @endforeach
                             </select>
-                            @error('roles')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            <small class="text-muted">Hold Ctrl (Cmd on Mac) to select multiple</small>
+                            @error('role_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary">Create User</button>

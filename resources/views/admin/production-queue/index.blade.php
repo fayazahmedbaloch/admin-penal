@@ -28,6 +28,7 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
+                        <th>#</th>
                         <th>Order #</th>
                         <th>Customer</th>
                         <th>Product</th>
@@ -41,6 +42,7 @@
                 <tbody>
                     @forelse($orders as $order)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td><strong>{{ $order->order_number }}</strong></td>
                         <td>{{ $order->customer_name }}</td>
                         <td>{{ $order->product_type }}</td>
@@ -84,7 +86,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" class="text-center text-muted py-4">No orders in queue</td>
+                        <td colspan="9" class="text-center text-muted py-4">No orders in queue</td>
                     </tr>
                     @endforelse
                 </tbody>
