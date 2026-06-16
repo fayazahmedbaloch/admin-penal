@@ -20,7 +20,6 @@
                         <th>#</th>
                         <th>Image</th>
                         <th>Title</th>
-                        <th>Category</th>
                         <th>Product Type</th>
                         <th>Featured</th>
                         <th>Active</th>
@@ -40,8 +39,7 @@
                             @endif
                         </td>
                         <td><strong>{{ $design->title }}</strong></td>
-                        <td>{{ $design->category?->name ?? '-' }}</td>
-                        <td>{{ $design->product_type ?? '-' }}</td>
+                        <td>{{ $design->productType?->name ?? '-' }}</td>
                         <td><span class="badge bg-{{ $design->is_featured ? 'success' : 'secondary' }}">{{ $design->is_featured ? 'Yes' : 'No' }}</span></td>
                         <td><span class="badge bg-{{ $design->is_active ? 'success' : 'danger' }}">{{ $design->is_active ? 'Active' : 'Inactive' }}</span></td>
                         <td><small>{{ $design->start_date ? $design->start_date->format('M d') : '-' }} to {{ $design->end_date ? $design->end_date->format('M d') : '-' }}</small></td>
@@ -56,7 +54,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="9" class="text-center text-muted py-4">No designs found</td>
+                        <td colspan="8" class="text-center text-muted py-4">No designs found</td>
                     </tr>
                     @endforelse
                 </tbody>

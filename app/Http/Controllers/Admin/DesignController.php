@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreDesignRequest;
 use App\Http\Requests\UpdateDesignRequest;
 use App\Models\Design;
-use App\Models\DesignCategory;
+use App\Models\ProductType;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\File;
@@ -16,14 +16,14 @@ class DesignController extends Controller
 {
     public function index(): View
     {
-        $designs = Design::with('category')->latest()->paginate(15);
+        $designs = Design::with('productType')->latest()->paginate(15);
         return view('admin.designs.index', compact('designs'));
     }
 
     public function create(): View
     {
-        $categories = DesignCategory::where('is_active', true)->get();
-        return view('admin.designs.create', compact('categories'));
+        $productTypes = ProductType::where('is_active', true)->get();
+        return view('admin.designs.create', compact('productTypes'));
     }
 
     public function store(StoreDesignRequest $request): RedirectResponse
@@ -48,8 +48,8 @@ class DesignController extends Controller
 
     public function edit(Design $design): View
     {
-        $categories = DesignCategory::where('is_active', true)->get();
-        return view('admin.designs.edit', compact('design', 'categories'));
+        $productTypes = ProductType::where('is_active', true)->get();
+        return view('admin.designs.edit', compact('design', 'productTypes'));
     }
 
     public function update(UpdateDesignRequest $request, Design $design): RedirectResponse

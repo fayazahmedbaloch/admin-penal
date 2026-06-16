@@ -12,9 +12,8 @@ class Design extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'design_category_id',
+        'product_type_id',
         'title',
-        'product_type',
         'image',
         'is_featured',
         'is_active',
@@ -31,9 +30,9 @@ class Design extends Model
         'end_date' => 'date',
     ];
 
-    public function category(): BelongsTo
+    public function productType(): BelongsTo
     {
-        return $this->belongsTo(DesignCategory::class, 'design_category_id');
+        return $this->belongsTo(ProductType::class, 'product_type_id');
     }
 
     public function orders(): HasMany
@@ -65,15 +64,9 @@ class Design extends Model
     }
 
     // Scope for product type
-    public function scopeByProductType($query, $productType)
+    public function scopeByProductType($query, $productTypeId)
     {
-        return $query->where('product_type', $productType);
-    }
-
-    // Scope for category
-    public function scopeByCategory($query, $categoryId)
-    {
-        return $query->where('design_category_id', $categoryId);
+        return $query->where('product_type_id', $productTypeId);
     }
 
     // Helper method to check if design is in date range

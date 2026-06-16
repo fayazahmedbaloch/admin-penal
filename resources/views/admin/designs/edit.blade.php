@@ -23,23 +23,13 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="design_category_id" class="form-label">Category</label>
-                                <select class="form-select @error('design_category_id') is-invalid @enderror" id="design_category_id" name="design_category_id">
+                            <div class="col-md-12 mb-3">
+                                <label for="product_type_id" class="form-label">Product Type</label>
+                                <select class="form-select @error('product_type_id') is-invalid @enderror" id="product_type_id" name="product_type_id">
                                     <option value="">None</option>
-                                    @foreach($categories as $category)
-                                    <option value="{{ $category->id }}" @selected(old('design_category_id', $design->design_category_id) == $category->id)>{{ $category->name }}</option>
+                                    @foreach($productTypes as $productType)
+                                    <option value="{{ $productType->id }}" @selected(old('product_type_id', $design->product_type_id) == $productType->id)>{{ $productType->name }}</option>
                                     @endforeach
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="product_type" class="form-label">Product Type</label>
-                                <select class="form-select @error('product_type') is-invalid @enderror" id="product_type" name="product_type">
-                                    <option value="">Any</option>
-                                    <option value="Hat" @selected(old('product_type', $design->product_type) === 'Hat')>Hat</option>
-                                    <option value="Hoodie" @selected(old('product_type', $design->product_type) === 'Hoodie')>Hoodie</option>
-                                    <option value="Sweatshirt" @selected(old('product_type', $design->product_type) === 'Sweatshirt')>Sweatshirt</option>
-                                    <option value="Other" @selected(old('product_type', $design->product_type) === 'Other')>Other</option>
                                 </select>
                             </div>
                         </div>

@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             RoleAndPermissionSeeder::class,
             AdminUserSeeder::class,
             SmsTemplateSeeder::class,
-            DesignCategorySeeder::class,
+            ProductTypeSeeder::class,
         ]);
     }
 }

@@ -22,23 +22,13 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="design_category_id" class="form-label">Category</label>
-                                <select class="form-select @error('design_category_id') is-invalid @enderror" id="design_category_id" name="design_category_id">
+                            <div class="col-md-12 mb-3">
+                                <label for="product_type_id" class="form-label">Product Type</label>
+                                <select class="form-select @error('product_type_id') is-invalid @enderror" id="product_type_id" name="product_type_id">
                                     <option value="">None</option>
-                                    @foreach($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @foreach($productTypes as $productType)
+                                    <option value="{{ $productType->id }}">{{ $productType->name }}</option>
                                     @endforeach
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="product_type" class="form-label">Product Type</label>
-                                <select class="form-select @error('product_type') is-invalid @enderror" id="product_type" name="product_type">
-                                    <option value="">Any</option>
-                                    <option value="Hat">Hat</option>
-                                    <option value="Hoodie">Hoodie</option>
-                                    <option value="Sweatshirt">Sweatshirt</option>
-                                    <option value="Other">Other</option>
                                 </select>
                             </div>
                         </div>

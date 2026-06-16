@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Design;
-use App\Models\DesignCategory;
+use App\Models\ProductType;
 use Illuminate\Http\JsonResponse;
 
 class DesignApiController extends Controller
@@ -46,8 +46,20 @@ class DesignApiController extends Controller
 
     public function byProductType(string $productType): JsonResponse
     {
+        // Try to find product type by ID or name
+        $type = ProductType::where('id', $productType)
+            ->orWhere('name', $productType)
+            ->first();
+
+        if (!$type) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Product Type not found',
+            ], 404);
+        }
+
         $designs = Design::active()
-            ->byProductType($productType)
+            ->where('product_type_id', $type->id)
             ->inDateRange()
             ->orderBy('sort_order')
             ->get()
@@ -62,24 +74,6 @@ class DesignApiController extends Controller
         ]);
     }
 
-    public function byCategory(DesignCategory $category): JsonResponse
-    {
-        $designs = Design::active()
-            ->byCategory($category->id)
-            ->inDateRange()
-            ->orderBy('sort_order')
-            ->get()
-            ->map(function ($design) {
-                return $this->formatDesign($design);
-            });
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Category designs fetched successfully',
-            'data' => $designs,
-        ]);
-    }
-
     public function show(Design $design): JsonResponse
     {
         if (!$design->is_active || !$design->isInDateRange()) {
@@ -89,7 +83,7 @@ class DesignApiController extends Controller
             ], 404);
         }
 
-        $design->load('category');
+        $design->load('productType');
 
         return response()->json([
             'success' => true,
@@ -103,15 +97,14 @@ class DesignApiController extends Controller
         return [
             'id' => $design->id,
 
-            'category_id' => $design->design_category_id ?? $design->category_id ?? null,
-            'category' => $design->category ?? null,
+            'product_type_id' => $design->product_type_id ?? null,
+            'product_type' => $design->productType?->name ?? '',
 
             'title' => $design->title ?? '',
             'name' => $design->name ?? $design->title ?? '',
             'description' => $design->description ?? '',
 
             'price' => $design->price ?? 0,
-            'product_type' => $design->product_type ?? '',
 
             'image' => $this->getImageUrl($design->image ?? null),
 

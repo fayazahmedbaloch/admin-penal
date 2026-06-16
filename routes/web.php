@@ -4,7 +4,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductionQueueController;
 use App\Http\Controllers\Admin\DesignController;
-use App\Http\Controllers\Admin\DesignCategoryController;
+use App\Http\Controllers\Admin\ProductTypeController;
 use App\Http\Controllers\Admin\SmsTemplateController;
 use App\Http\Controllers\Admin\SmsLogController;
 use App\Http\Controllers\Admin\ReportController;
@@ -63,9 +63,9 @@ Route::middleware('auth')->group(function () {
         Route::post('designs/{design}/toggle-featured', [DesignController::class, 'toggleFeatured'])->name('designs.toggle-featured');
         Route::post('designs/{design}/toggle-active', [DesignController::class, 'toggleActive'])->name('designs.toggle-active');
 
-        // Design Categories
-        Route::resource('design-categories', DesignCategoryController::class);
-        Route::post('design-categories/{designCategory}/toggle-active', [DesignCategoryController::class, 'toggleActive'])->name('design-categories.toggle-active');
+        // Product Types
+        Route::resource('product-types', ProductTypeController::class);
+        Route::post('product-types/{productType}/toggle-active', [ProductTypeController::class, 'toggleActive'])->name('product-types.toggle-active');
 
         // Product Sizes
         Route::resource('product-sizes', App\Http\Controllers\Admin\ProductSizeController::class)->except(['show']);

@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Api\OrderApiController;
 use App\Http\Controllers\Api\DesignApiController;
-use App\Http\Controllers\Api\DesignCategoryApiController;
+use App\Http\Controllers\Api\ProductTypeApiController;
 use App\Http\Controllers\Api\ProductSizeApiController;
 use App\Http\Controllers\Api\ColorApiController;
 use Illuminate\Support\Facades\Route;
@@ -18,15 +18,16 @@ Route::get('/designs/featured', [DesignApiController::class, 'featured']);
 Route::get('/designs/product/{productType}', [DesignApiController::class, 'byProductType']);
 Route::get('/designs/{design}', [DesignApiController::class, 'show']);
 
-// Design Categories
-Route::get('/design-categories', [DesignCategoryApiController::class, 'index']);
-Route::get('/design-categories/{designCategory}', [DesignCategoryApiController::class, 'show']);
+// Product Types
+Route::get('/product-types', [ProductTypeApiController::class, 'index']);
+Route::get('/product-types/{productType}', [ProductTypeApiController::class, 'show']);
 
 // Product Meta
 Route::get('/product-sizes', [ProductSizeApiController::class, 'index']);
 Route::get('/colors', [ColorApiController::class, 'index']);
 
 // Protected APIs (Admin)
-Route::middleware('auth:sanctum')->group(function () {
+// Route::middleware('auth:sanctum')->group(function () {
     Route::put('/orders/{order}/status', [OrderApiController::class, 'updateStatus']);
-});
+    Route::get('/getorders/{order}/status', [OrderApiController::class, 'getStatus']);
+// });

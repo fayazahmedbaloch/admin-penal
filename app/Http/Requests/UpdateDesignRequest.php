@@ -15,7 +15,7 @@ class UpdateDesignRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'design_category_id' => 'nullable|exists:design_categories,id',
+            'product_type_id' => 'nullable|exists:product_types,id',
             'title' => [
                 'sometimes',
                 'required',
@@ -23,7 +23,6 @@ class UpdateDesignRequest extends FormRequest
                 'max:255',
                 Rule::unique('designs')->ignore($this->route('design')),
             ],
-            'product_type' => ['nullable', Rule::in(['Hat', 'Hoodie', 'Sweatshirt', 'Other'])],
             // allow larger upload then compress server-side to meet 2048KB requirement
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240',
             'is_featured' => 'boolean',

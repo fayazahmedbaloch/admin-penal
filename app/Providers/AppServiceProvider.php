@@ -3,10 +3,10 @@
 namespace App\Providers;
 
 use App\Models\Design;
-use App\Models\DesignCategory;
+use App\Models\ProductType;
 use App\Models\Order;
 use App\Models\User;
-use App\Policies\DesignCategoryPolicy;
+use App\Policies\ProductTypePolicy;
 use App\Policies\DesignPolicy;
 use App\Policies\OrderPolicy;
 use App\Policies\UserPolicy;
@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
     protected $policies = [
         Order::class => OrderPolicy::class,
         Design::class => DesignPolicy::class,
-        DesignCategory::class => DesignCategoryPolicy::class,
+        ProductType::class => ProductTypePolicy::class,
         User::class => UserPolicy::class,
     ];
 

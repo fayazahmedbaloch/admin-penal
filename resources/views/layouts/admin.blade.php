@@ -6,8 +6,8 @@
     <title>@yield('title', 'Admin Panel') - Airbrush Ordering System</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="alternate icon" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" href="{{ asset('/public/favi_icon.png') }}" type="image/svg+xml">
+    <link rel="alternate icon" href="{{ asset('/public/favi_icon.png') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -591,7 +591,7 @@
 
     <aside class="sidebar" id="adminSidebar">
         <div class="sidebar-brand">
-            <img src="{{ asset('logo.png') }}" alt="Airbrush Admin" style="height: 64px; width: auto; object-fit: contain;">
+            <img src="{{ asset('/public/logo.png') }}" alt="Airbrush Admin" style="height: 64px; width: auto; object-fit: contain;">
         </div>
 
         <ul class="sidebar-nav">
@@ -620,15 +620,15 @@
 
             @if(Auth::user()->hasRole('Administrator') || Auth::user()->can('view designs'))
                 <li class="nav-item">
-                    <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.designs') || str_starts_with(Route::currentRouteName(), 'admin.design-categories') || str_starts_with(Route::currentRouteName(), 'admin.product-sizes') || str_starts_with(Route::currentRouteName(), 'admin.colors')) active @endif" href="{{ route('admin.designs.index') }}">
+                    <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.designs') || str_starts_with(Route::currentRouteName(), 'admin.product-types') || str_starts_with(Route::currentRouteName(), 'admin.product-sizes') || str_starts_with(Route::currentRouteName(), 'admin.colors')) active @endif" href="{{ route('admin.designs.index') }}">
                         <i class="bi bi-box-seam"></i>
                         <span>Product Catalog</span>
                     </a>
 
                     <div class="submenu">
-                        <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.design-categories')) active @endif" href="{{ route('admin.design-categories.index') }}">
-                            <i class="bi bi-list-ul"></i>
-                            <span>Design Categories</span>
+                        <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.product-types')) active @endif" href="{{ route('admin.product-types.index') }}">
+                            <i class="bi bi-tags"></i>
+                            <span>Product Types</span>
                         </a>
 
                         <a class="nav-link @if(str_starts_with(Route::currentRouteName(), 'admin.product-sizes')) active @endif" href="{{ route('admin.product-sizes.index') }}">
