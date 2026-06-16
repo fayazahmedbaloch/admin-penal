@@ -105,6 +105,8 @@ class DesignApiController extends Controller
             'description' => $design->description ?? '',
 
             'price' => $design->price ?? 0,
+            'currency' => $design->currency ?? 'INR',
+            'display_price' => ($design->price !== null) ? ($this->currencySymbol($design->currency ?? 'INR') . ' ' . number_format($design->price, 2)) : null,
 
             'image' => $this->getImageUrl($design->image ?? null),
 
@@ -114,6 +116,17 @@ class DesignApiController extends Controller
             'sort_order' => $design->sort_order ?? 0,
             'created_at' => $design->created_at,
         ];
+    }
+
+    private function currencySymbol(string $code): string
+    {
+        return match ($code) {
+            'USD' => '$',
+            'EUR' => '€',
+            'GBP' => '£',
+            'PKR' => 'Rs.',
+            default => '₹',
+        };
     }
 
     private function getImageUrl($image): ?string

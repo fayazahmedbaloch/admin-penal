@@ -27,10 +27,26 @@
                                 <select class="form-select @error('product_type_id') is-invalid @enderror" id="product_type_id" name="product_type_id">
                                     <option value="">None</option>
                                     @foreach($productTypes as $productType)
-                                    <option value="{{ $productType->id }}">{{ $productType->name }}</option>
+                                    <option value="{{ $productType->id }}" @selected(old('product_type_id') == $productType->id)>{{ $productType->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Price</label>
+                            <div class="input-group">
+                                <select name="currency" id="currency" class="form-select @error('currency') is-invalid @enderror" style="max-width:120px;">
+                                    <option value="INR" @selected(old('currency')=='INR')>₹ INR</option>
+                                    <option value="USD" @selected(old('currency')=='USD')>$ USD</option>
+                                    <option value="EUR" @selected(old('currency')=='EUR')>€ EUR</option>
+                                    <option value="GBP" @selected(old('currency')=='GBP')>£ GBP</option>
+                                    <option value="PKR" @selected(old('currency')=='PKR')>Rs. PKR</option>
+                                </select>
+                                <input type="number" step="0.01" min="0" class="form-control @error('price') is-invalid @enderror" id="price" name="price" value="{{ old('price') }}">
+                            </div>
+                            @error('price')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            @error('currency')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                         </div>
 
                         <div class="mb-3">

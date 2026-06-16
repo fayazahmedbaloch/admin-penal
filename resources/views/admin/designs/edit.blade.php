@@ -34,6 +34,22 @@
                             </div>
                         </div>
 
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Price</label>
+                            <div class="input-group">
+                                <select name="currency" id="currency" class="form-select @error('currency') is-invalid @enderror" style="max-width:120px;">
+                                    <option value="INR" @selected(old('currency', $design->currency)=='INR')>₹ INR</option>
+                                    <option value="USD" @selected(old('currency', $design->currency)=='USD')>$ USD</option>
+                                    <option value="EUR" @selected(old('currency', $design->currency)=='EUR')>€ EUR</option>
+                                    <option value="GBP" @selected(old('currency', $design->currency)=='GBP')>£ GBP</option>
+                                    <option value="PKR" @selected(old('currency', $design->currency)=='PKR')>Rs. PKR</option>
+                                </select>
+                                <input type="number" step="0.01" min="0" class="form-control @error('price') is-invalid @enderror" id="price" name="price" value="{{ old('price', $design->price) }}">
+                            </div>
+                            @error('price')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            @error('currency')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                        </div>
+
                         @if($design->image)
                         <div class="mb-3">
                             <img src="{{ asset( $design->image) }}" alt="{{ $design->title }}" style="max-width: 200px;">

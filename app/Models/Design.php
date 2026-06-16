@@ -15,6 +15,8 @@ class Design extends Model
         'product_type_id',
         'title',
         'image',
+        'price',
+        'currency',
         'is_featured',
         'is_active',
         'start_date',
@@ -24,6 +26,7 @@ class Design extends Model
     ];
 
     protected $casts = [
+        'price' => 'decimal:2',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
         'start_date' => 'date',

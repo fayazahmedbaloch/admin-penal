@@ -25,6 +25,8 @@ class UpdateDesignRequest extends FormRequest
             ],
             // allow larger upload then compress server-side to meet 2048KB requirement
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240',
+            'price' => 'nullable|numeric|min:0',
+            'currency' => ['nullable', 'in:INR,USD,EUR,GBP,PKR'],
             'is_featured' => 'boolean',
             'is_active' => 'boolean',
             'start_date' => 'nullable|date',

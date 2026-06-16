@@ -13,6 +13,9 @@
     </div>
 
     <div class="card">
+        @php
+            $currencySymbols = ['INR' => '₹', 'USD' => '$', 'EUR' => '€', 'GBP' => '£', 'PKR' => 'Rs.'];
+        @endphp
         <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead class="table-light">
@@ -21,6 +24,7 @@
                         <th>Image</th>
                         <th>Title</th>
                         <th>Product Type</th>
+                        <th>Price</th>
                         <th>Featured</th>
                         <th>Active</th>
                         <th>Dates</th>
@@ -40,6 +44,7 @@
                         </td>
                         <td><strong>{{ $design->title }}</strong></td>
                         <td>{{ $design->productType?->name ?? '-' }}</td>
+                        <td>{{ $design->price !== null ? ($currencySymbols[$design->currency ?? 'INR'] . ' ' . number_format($design->price, 2)) : '-' }}</td>
                         <td><span class="badge bg-{{ $design->is_featured ? 'success' : 'secondary' }}">{{ $design->is_featured ? 'Yes' : 'No' }}</span></td>
                         <td><span class="badge bg-{{ $design->is_active ? 'success' : 'danger' }}">{{ $design->is_active ? 'Active' : 'Inactive' }}</span></td>
                         <td><small>{{ $design->start_date ? $design->start_date->format('M d') : '-' }} to {{ $design->end_date ? $design->end_date->format('M d') : '-' }}</small></td>
@@ -54,7 +59,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" class="text-center text-muted py-4">No designs found</td>
+                        <td colspan="9" class="text-center text-muted py-4">No designs found</td>
                     </tr>
                     @endforelse
                 </tbody>
