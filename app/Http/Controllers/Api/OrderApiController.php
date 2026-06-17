@@ -37,6 +37,9 @@ class OrderApiController extends Controller
 
             'design_id' => 'required|integer|exists:designs,id',
 
+            'price' => 'nullable|numeric|min:0',
+            'currency' => ['nullable', 'in:INR,USD,EUR,GBP,PKR'],
+
             'color_1' => 'nullable|string|max:100',
             'color_2' => 'nullable|string|max:100',
 
@@ -51,6 +54,9 @@ class OrderApiController extends Controller
 
             'customer_name' => $validated['customer_name'],
             'phone_number' => $validated['phone_number'],
+
+            'price' => $validated['price'] ?? null,
+            'currency' => $validated['currency'] ?? null,
 
             'product_type' => $validated['product_type'],
             'product_size' => $validated['product_size'] ?? null,

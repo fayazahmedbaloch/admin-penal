@@ -15,6 +15,8 @@ class Order extends Model
         'order_number',
         'customer_name',
         'phone_number',
+        'price',
+        'currency',
         'product_type',
         'product_size',
         'design_id',
@@ -30,6 +32,7 @@ class Order extends Model
     ];
 
     protected $casts = [
+        'price' => 'decimal:2',
         'started_at' => 'datetime',
         'completed_at' => 'datetime',
         'picked_up_at' => 'datetime',
