@@ -11,9 +11,7 @@ class ProductTypeApiController extends Controller
     public function index(): JsonResponse
     {
         $productTypes = ProductType::where('is_active', true)
-            ->with('designs', function ($q) {
-                $q->active()->inDateRange();
-            })
+            ->orderBy('name')
             ->get();
 
         return response()->json([
@@ -22,18 +20,19 @@ class ProductTypeApiController extends Controller
         ]);
     }
 
-    public function show(ProductType $productType): JsonResponse
+    public function show($productType): JsonResponse
     {
-        if (!$productType->is_active) {
+        $productType = ProductType::where('id', $productType)
+            ->orWhereRaw('LOWER(name) = ?', [strtolower($productType)])
+            ->orWhereRaw('LOWER(type) = ?', [strtolower($productType)])
+            ->first();
+
+        if (!$productType || !$productType->is_active) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product Type not available',
             ], 404);
         }
-
-        $productType->load('designs', function ($q) {
-            $q->active()->inDateRange();
-        });
 
         return response()->json([
             'success' => true,

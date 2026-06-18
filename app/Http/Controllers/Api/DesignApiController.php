@@ -46,9 +46,10 @@ class DesignApiController extends Controller
 
     public function byProductType(string $productType): JsonResponse
     {
-        // Try to find product type by ID or name
+        // Try to find product type by ID, name, or type value (case-insensitive)
         $type = ProductType::where('id', $productType)
-            ->orWhere('name', $productType)
+            ->orWhereRaw('LOWER(name) = ?', [strtolower($productType)])
+            ->orWhereRaw('LOWER(type) = ?', [strtolower($productType)])
             ->first();
 
         if (!$type) {

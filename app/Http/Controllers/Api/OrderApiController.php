@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Design;
+use App\Models\ProductType;
+use App\Models\ProductSize;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,7 +34,8 @@ class OrderApiController extends Controller
             'customer_name' => 'required|string|max:150',
             'phone_number' => 'required|string|max:30',
 
-            'product_type' => 'required|string|max:100',
+            'product_type_id' => 'nullable|integer|exists:product_types,id',
+            'product_type' => 'nullable|string|max:100',
             'product_size' => 'nullable|string|max:100',
 
             'design_id' => 'required|integer|exists:designs,id',
@@ -49,6 +52,45 @@ class OrderApiController extends Controller
 
         $design = Design::findOrFail($validated['design_id']);
 
+        $productType = null;
+        if (!empty($validated['product_type_id'])) {
+            $productType = ProductType::find($validated['product_type_id']);
+        }
+
+        if (!$productType && !empty($validated['product_type'])) {
+            $productType = ProductType::whereRaw('LOWER(name) = ?', [strtolower($validated['product_type'])])
+                ->orWhereRaw('LOWER(type) = ?', [strtolower($validated['product_type'])])
+                ->first();
+        }
+
+        if (!$productType || !$productType->is_active) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Selected product type is invalid or inactive',
+            ], 422);
+        }
+
+        if (!empty($validated['product_size'])) {
+            $sizeExists = ProductSize::where('name', $validated['product_size'])
+                ->where('is_active', true)
+                ->where('product_type_id', $productType->id)
+                ->exists();
+
+            if (!$sizeExists) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Selected size is not available for this product type',
+                ], 422);
+            }
+        }
+
+        if ($design->product_type_id && $design->product_type_id !== $productType->id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Selected design does not belong to the chosen product type',
+            ], 422);
+        }
+
         $order = Order::create([
             'order_number' => Order::generateOrderNumber(),
 
@@ -58,7 +100,7 @@ class OrderApiController extends Controller
             'price' => $validated['price'] ?? null,
             'currency' => $validated['currency'] ?? null,
 
-            'product_type' => $validated['product_type'],
+            'product_type' => $productType->name ?? $productType->type ?? $validated['product_type'],
             'product_size' => $validated['product_size'] ?? null,
 
             'design_id' => $design->id,

@@ -13,6 +13,7 @@ class Design extends Model
 
     protected $fillable = [
         'product_type_id',
+        'product_size_id',
         'title',
         'image',
         'price',
@@ -41,6 +42,11 @@ class Design extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function productSize(): BelongsTo
+    {
+        return $this->belongsTo(ProductSize::class, 'product_size_id');
     }
 
     // Scope for active designs

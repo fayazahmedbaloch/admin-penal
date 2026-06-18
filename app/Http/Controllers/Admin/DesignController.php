@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreDesignRequest;
 use App\Http\Requests\UpdateDesignRequest;
 use App\Models\Design;
+use App\Models\ProductSize;
 use App\Models\ProductType;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +24,8 @@ class DesignController extends Controller
     public function create(): View
     {
         $productTypes = ProductType::where('is_active', true)->get();
-        return view('admin.designs.create', compact('productTypes'));
+        $productSizes = ProductSize::where('is_active', true)->orderBy('sort_order')->get();
+        return view('admin.designs.create', compact('productTypes', 'productSizes'));
     }
 
     public function store(StoreDesignRequest $request): RedirectResponse
@@ -49,7 +51,8 @@ class DesignController extends Controller
     public function edit(Design $design): View
     {
         $productTypes = ProductType::where('is_active', true)->get();
-        return view('admin.designs.edit', compact('design', 'productTypes'));
+        $productSizes = ProductSize::where('is_active', true)->orderBy('sort_order')->get();
+        return view('admin.designs.edit', compact('design', 'productTypes', 'productSizes'));
     }
 
     public function update(UpdateDesignRequest $request, Design $design): RedirectResponse
