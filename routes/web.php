@@ -94,6 +94,11 @@ Route::middleware('auth')->group(function () {
             Route::get('/orders-by-day', [ReportController::class, 'ordersByDay'])->name('orders-by-day');
             Route::get('/orders-by-month', [ReportController::class, 'ordersByMonth'])->name('orders-by-month');
             Route::get('/popular-products', [ReportController::class, 'popularProducts'])->name('popular-products');
+            Route::get('/popular-colors', [ReportController::class, 'popularColors'])->name('popular-colors');
+            Route::get('/popular-designs', [ReportController::class, 'popularDesigns'])->name('popular-designs');
+            Route::get('/average-completion-time', [ReportController::class, 'averageCompletionTime'])->name('average-completion-time');
+            Route::get('/revenue-by-day', [ReportController::class, 'revenueByDay'])->name('revenue-by-day');
+            Route::get('/revenue-by-month', [ReportController::class, 'revenueByMonth'])->name('revenue-by-month');
             Route::get('/repeat-customers', [ReportController::class, 'repeatCustomers'])->name('repeat-customers');
         });
 
