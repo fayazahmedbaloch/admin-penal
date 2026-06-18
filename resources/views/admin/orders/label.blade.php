@@ -319,6 +319,19 @@
                     </div>
                 </div>
 
+                @if(isset($label['price']))
+                    <div class="receipt-card">
+                        <span class="label">Price</span>
+                        <div class="value">
+                            @php
+                                $symbols = ['PKR' => '₨', 'USD' => '$', 'EUR' => '€', 'GBP' => '£', 'INR' => '₹'];
+                                $symbol = $symbols[strtoupper($label['currency'] ?? '')] ?? strtoupper($label['currency']);
+                            @endphp
+                            {{ $symbol }}$ {{ number_format($label['price'], 2) }}
+                        </div>
+                    </div>
+                @endif
+
                 <div class="receipt-card">
                     <span class="label">Style</span>
                     <div class="value">{{ $label['design'] }}</div>
@@ -367,7 +380,7 @@
 
         </div>
 
-        <div class="invoice-footer">
+        <!-- <div class="invoice-footer">
             <div class="footer-status">
                 Ready For Production
             </div>
@@ -375,7 +388,7 @@
             <div class="verified">
                 ✓ Verified & Ready
             </div>
-        </div>
+        </div> -->
 
     </div>
 

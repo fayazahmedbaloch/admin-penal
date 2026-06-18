@@ -209,12 +209,33 @@ class OrderApiController extends Controller
             'message' => 'Order status fetched successfully',
             'data' => [
                 'order_number' => $order->order_number,
+                'customer_name' => $order->customer_name,
+                'phone_number' => $order->phone_number,
+                'product_type' => $order->product_type,
+                'product_size' => $order->product_size,
+                'price' => $order->price,
+                'color_1' => $order->color_1,
+                'color_2' => $order->color_2,
                 'status' => $order->status,
+                'status_message' => $this->getStatusMessage($order),
                 'started_at' => $order->started_at,
                 'completed_at' => $order->completed_at,
                 'picked_up_at' => $order->picked_up_at,
+                'order_date' => $order->created_at,
             ],
         ]);
+    }
+
+    private function getStatusMessage(Order $order): string
+    {
+        return match ($order->status) {
+            'pending' => "Your order #{$order->order_number} has been received and is awaiting production. We'll start working on it soon!",
+            'in_production' => "Your order #{$order->order_number} is now in production. Our team is carefully crafting your custom design.",
+            'completed' => "Your order #{$order->order_number} is complete and ready for pickup!",
+            'picked_up' => "Thank you! Your order #{$order->order_number} has been picked up. We hope you love your custom creation!",
+            'cancelled' => "Your order #{$order->order_number} has been cancelled.",
+            default => "Your order #{$order->order_number} status is being updated."
+        };
     }
 
     private function createStatusHistory(

@@ -15,6 +15,8 @@ class LabelPrintService
             'product_type' => $order->product_type,
             'product_size' => $order->product_size,
             'design' => $order->design?->title ?? 'N/A',
+            'price' => $order->price,
+            'currency' => $order->currency,
             'color_1' => $order->color_1,
             'color_2' => $order->color_2,
             'name_on_product' => $order->name_on_product ?? '',

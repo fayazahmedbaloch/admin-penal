@@ -356,6 +356,24 @@
                 </table>
                 <div class="card-spacer">&nbsp;</div>
 
+                @if(isset($label['price']))
+                    <table class="card-table">
+                        <tr>
+                            <td class="td-label">
+                                <span class="label">Price</span>
+                            </td>
+                            <td class="td-value">
+                                @php
+                                    $symbols = ['PKR' => '₨', 'USD' => '$', 'EUR' => '€', 'GBP' => '£', 'INR' => '₹'];
+                                    $symbol = $symbols[strtoupper($label['currency'] ?? '')] ?? strtoupper($label['currency']);
+                                @endphp
+                                <span class="value">{{ $symbol }} ${{ number_format($label['price'], 2) }}</span>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="card-spacer">&nbsp;</div>
+                @endif
+
                 <!-- Style -->
                 <table class="card-table">
                     <tr>
@@ -444,7 +462,7 @@
 
             </div>
 
-            <div class="invoice-footer">
+            <!-- <div class="invoice-footer">
                 <table class="footer-table">
                     <tr>
                         <td class="footer-left">
@@ -456,7 +474,7 @@
                         </td>
                     </tr>
                 </table>
-            </div>
+            </div> -->
 
 
         </div>

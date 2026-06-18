@@ -100,6 +100,8 @@ class DesignApiController extends Controller
 
             'product_type_id' => $design->product_type_id ?? null,
             'product_type' => $design->productType?->name ?? '',
+            'product_size_id' => $design->product_size_id ?? null,
+            'product_size_ids' => $design->product_size_ids ?? [],
 
             'title' => $design->title ?? '',
             'name' => $design->name ?? $design->title ?? '',

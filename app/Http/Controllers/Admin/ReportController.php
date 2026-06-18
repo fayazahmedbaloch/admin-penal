@@ -26,6 +26,7 @@ class ReportController extends Controller
         $averageCompletionTime = $this->reportService->getAverageCompletionTime($startDate, $endDate);
         $repeatCustomers = $this->reportService->getRepeatCustomers($startDate, $endDate);
         $statusDistribution = $this->reportService->getOrderStatusDistribution($startDate, $endDate);
+        $revenueByDay = $this->reportService->getRevenueByDay($startDate, $endDate);
 
         return view('admin.reports.index', compact(
             'startDate',
@@ -37,7 +38,8 @@ class ReportController extends Controller
             'popularDesigns',
             'averageCompletionTime',
             'repeatCustomers',
-            'statusDistribution'
+            'statusDistribution',
+            'revenueByDay'
         ));
     }
 
@@ -69,6 +71,56 @@ class ReportController extends Controller
         $data = $this->reportService->getMostPopularProducts($startDate, $endDate);
 
         return view('admin.reports.popular-products', compact('data', 'startDate', 'endDate'));
+    }
+
+    public function popularColors(Request $request): View
+    {
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date) : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date) : null;
+
+        $data = $this->reportService->getMostPopularColors($startDate, $endDate);
+
+        return view('admin.reports.popular-colors', compact('data', 'startDate', 'endDate'));
+    }
+
+    public function popularDesigns(Request $request): View
+    {
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date) : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date) : null;
+
+        $data = $this->reportService->getMostPopularDesigns($startDate, $endDate);
+
+        return view('admin.reports.popular-designs', compact('data', 'startDate', 'endDate'));
+    }
+
+    public function averageCompletionTime(Request $request): View
+    {
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date) : null;
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date) : null;
+
+        $averageCompletionTime = $this->reportService->getAverageCompletionTime($startDate, $endDate);
+
+        return view('admin.reports.average-completion-time', compact('averageCompletionTime', 'startDate', 'endDate'));
+    }
+
+    public function revenueByDay(Request $request): View
+    {
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date) : Carbon::now()->subMonths(1);
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date) : Carbon::now();
+
+        $data = $this->reportService->getRevenueByDay($startDate, $endDate);
+
+        return view('admin.reports.revenue-by-day', compact('data', 'startDate', 'endDate'));
+    }
+
+    public function revenueByMonth(Request $request): View
+    {
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date) : Carbon::now()->subMonths(12);
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date) : Carbon::now();
+
+        $data = $this->reportService->getRevenueByMonth($startDate, $endDate);
+
+        return view('admin.reports.revenue-by-month', compact('data', 'startDate', 'endDate'));
     }
 
     public function repeatCustomers(Request $request): View

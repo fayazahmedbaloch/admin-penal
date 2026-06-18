@@ -29,6 +29,8 @@ class Order extends Model
         'started_at',
         'completed_at',
         'picked_up_at',
+        'created_at',
+        'updated_at',
     ];
 
     protected $casts = [
