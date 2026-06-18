@@ -200,6 +200,23 @@ class OrderApiController extends Controller
         ]);
     }
 
+    public function getStatus(string $order_number): JsonResponse
+    {
+        $order = Order::where('order_number', $order_number)->firstOrFail();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Order status fetched successfully',
+            'data' => [
+                'order_number' => $order->order_number,
+                'status' => $order->status,
+                'started_at' => $order->started_at,
+                'completed_at' => $order->completed_at,
+                'picked_up_at' => $order->picked_up_at,
+            ],
+        ]);
+    }
+
     private function createStatusHistory(
         int $orderId,
         ?string $oldStatus,

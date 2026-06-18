@@ -33,5 +33,5 @@ Route::get('/colors', [ColorApiController::class, 'index']);
 // Protected APIs (Admin)
 // Route::middleware('auth:sanctum')->group(function () {
     Route::put('/orders/{order}/status', [OrderApiController::class, 'updateStatus']);
-    Route::get('/getorders/{order}/status', [OrderApiController::class, 'getStatus']);
+    Route::get('/getorders/{order_number}/status', [OrderApiController::class, 'getStatus']);
 // });

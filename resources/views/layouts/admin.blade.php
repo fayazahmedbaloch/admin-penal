@@ -486,6 +486,53 @@
             background-color: #fbfdff;
         }
 
+        .pagination,
+        nav[aria-label="Pagination Navigation"] {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            flex-direction: column-reverse;
+        }
+
+        .pagination a,
+        .pagination span,
+        nav[aria-label="Pagination Navigation"] a,
+        nav[aria-label="Pagination Navigation"] span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2.2rem;
+            min-height: 2.2rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 0.65rem;
+            font-size: 0.85rem;
+            text-decoration: none;
+            border: 1px solid #d1d5db;
+            color: #334155;
+            background: #ffffff;
+        }
+
+        .pagination svg,
+        nav[aria-label="Pagination Navigation"] svg {
+            width: 1rem !important;
+            height: 1rem !important;
+        }
+
+        .pagination a:hover,
+        nav[aria-label="Pagination Navigation"] a:hover {
+            color: #1d4ed8;
+        }
+
+        .pagination .active,
+        nav[aria-label="Pagination Navigation"] .active {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+
         .badge {
             padding: 7px 10px;
             font-size: 12px;
