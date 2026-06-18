@@ -34,6 +34,49 @@
                             </div>
                         </div>
 
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="product_size_ids" class="form-label">
+                                    Product Sizes
+                                </label>
+
+                                <div class="dropdown" id="product_size_dropdown">
+                                    <button
+                                        type="button"
+                                        class="form-select text-start @error('product_size_ids') is-invalid @enderror"
+                                        id="product_size_ids"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        style="cursor:pointer;">
+                                        <span id="product_size_ids_label">Select sizes</span>
+                                    </button>
+                                    <div class="dropdown-menu w-100 p-2" style="max-height:260px; overflow-y:auto;" aria-labelledby="product_size_ids">
+                                        @foreach($productSizes as $size)
+                                        <div class="form-check product-size-option" data-product-type-id="{{ $size->product_type_id }}">
+                                            <input
+                                                class="form-check-input product-size-checkbox"
+                                                type="checkbox"
+                                                name="product_size_ids[]"
+                                                value="{{ $size->id }}"
+                                                id="product_size_{{ $size->id }}"
+                                                @checked(in_array($size->id, old('product_size_ids', $design->product_size_ids ?? [])))
+                                                >
+                                            <label class="form-check-label" for="product_size_{{ $size->id }}">
+                                                {{ $size->name }}
+                                            </label>
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                                @error('product_size_ids')
+                                <div class="invalid-feedback d-block">
+                                    {{ $message }}
+                                </div>
+                                @enderror
+                            </div>
+                        </div>
+
                         <div class="mb-3">
                             <label for="price" class="form-label">Price</label>
                             <div class="input-group">
@@ -106,4 +149,57 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+<script>
+$(document).ready(function() {
+    const $typeSelect = $('#product_type_id');
+    const $sizeLabel = $('#product_size_ids_label');
+    const $sizeMenu = $('#product_size_dropdown .dropdown-menu');
+
+    function updateSizeLabel() {
+        const $checked = $sizeMenu.find('.product-size-checkbox:checked');
+
+        if ($checked.length === 0) {
+            $sizeLabel.text('Select sizes');
+            return;
+        }
+
+        const names = $checked.map(function() {
+            return $(this).siblings('label').text().trim();
+        }).get();
+
+        $sizeLabel.text(names.join(', '));
+    }
+
+    function filterSizes() {
+        const selectedTypeId = String($typeSelect.val() || '').trim();
+
+        $sizeMenu.find('.product-size-option').each(function() {
+            const $row = $(this);
+            const optionTypeId = String($row.attr('data-product-type-id') ?? '').trim();
+            const visible = !selectedTypeId || !optionTypeId || optionTypeId === selectedTypeId;
+
+            $row.toggle(visible);
+
+            if (!visible) {
+                $row.find('.product-size-checkbox').prop('checked', false);
+            }
+        });
+
+        updateSizeLabel();
+    }
+
+    // Prevent the dropdown from closing when a checkbox/label inside it is clicked.
+    $sizeMenu.on('click', function(e) {
+        e.stopPropagation();
+    });
+
+    $sizeMenu.on('change', '.product-size-checkbox', updateSizeLabel);
+
+    $typeSelect.on('change', filterSizes);
+    filterSizes();
+});
+</script>
 @endsection

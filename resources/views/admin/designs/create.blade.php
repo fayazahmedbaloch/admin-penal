@@ -27,9 +27,52 @@
                                 <select class="form-select @error('product_type_id') is-invalid @enderror" id="product_type_id" name="product_type_id">
                                     <option value="">None</option>
                                     @foreach($productTypes as $productType)
-                                    <option value="{{ $productType->id }}" @selected(old('product_type_id') == $productType->id)>{{ $productType->name }}</option>
+                                    <option value="{{ $productType->id }}" @selected(old('product_type_id')==$productType->id)>{{ $productType->name }}</option>
                                     @endforeach
                                 </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="product_size_ids" class="form-label">
+                                    Product Sizes
+                                </label>
+
+                                <div class="dropdown" id="product_size_dropdown">
+                                    <button
+                                        type="button"
+                                        class="form-select text-start @error('product_size_ids') is-invalid @enderror"
+                                        id="product_size_ids"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        style="cursor:pointer;">
+                                        <span id="product_size_ids_label">Select sizes</span>
+                                    </button>
+                                    <div class="dropdown-menu w-100 p-2" style="max-height:260px; overflow-y:auto;" aria-labelledby="product_size_ids">
+                                        @foreach($productSizes as $size)
+                                        <div class="form-check product-size-option" data-product-type-id="{{ $size->product_type_id }}">
+                                            <input
+                                                class="form-check-input product-size-checkbox"
+                                                type="checkbox"
+                                                name="product_size_ids[]"
+                                                value="{{ $size->id }}"
+                                                id="product_size_{{ $size->id }}"
+                                                @checked(in_array($size->id, old('product_size_ids', [])))
+                                                >
+                                            <label class="form-check-label" for="product_size_{{ $size->id }}">
+                                                {{ $size->name }}
+                                            </label>
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                                @error('product_size_ids')
+                                <div class="invalid-feedback d-block">
+                                    {{ $message }}
+                                </div>
+                                @enderror
                             </div>
                         </div>
 
@@ -38,7 +81,7 @@
                             <div class="input-group">
                                 <select name="currency" id="currency" class="form-select @error('currency') is-invalid @enderror" style="max-width:120px;">
                                     <!-- <option value="INR" @selected(old('currency')=='INR')>₹ INR</option> -->
-                                    <option value="USD" @selected(old('currency')=='USD') selected>$ USD</option>
+                                    <option value="USD" @selected(old('currency')=='USD' ) selected>$ USD</option>
                                     <!-- <option value="EUR" @selected(old('currency')=='EUR')>€ EUR</option>
                                     <option value="GBP" @selected(old('currency')=='GBP')>£ GBP</option>
                                     <option value="PKR" @selected(old('currency')=='PKR')>Rs. PKR</option> -->
@@ -100,4 +143,57 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+<script>
+$(document).ready(function() {
+    const $typeSelect = $('#product_type_id');
+    const $sizeLabel = $('#product_size_ids_label');
+    const $sizeMenu = $('#product_size_dropdown .dropdown-menu');
+
+    function updateSizeLabel() {
+        const $checked = $sizeMenu.find('.product-size-checkbox:checked');
+
+        if ($checked.length === 0) {
+            $sizeLabel.text('Select sizes');
+            return;
+        }
+
+        const names = $checked.map(function() {
+            return $(this).siblings('label').text().trim();
+        }).get();
+
+        $sizeLabel.text(names.join(', '));
+    }
+
+    function filterSizes() {
+        const selectedTypeId = String($typeSelect.val() || '').trim();
+
+        $sizeMenu.find('.product-size-option').each(function() {
+            const $row = $(this);
+            const optionTypeId = String($row.attr('data-product-type-id') ?? '').trim();
+            const visible = !selectedTypeId || !optionTypeId || optionTypeId === selectedTypeId;
+
+            $row.toggle(visible);
+
+            if (!visible) {
+                $row.find('.product-size-checkbox').prop('checked', false);
+            }
+        });
+
+        updateSizeLabel();
+    }
+
+    // Prevent the dropdown from closing when a checkbox/label inside it is clicked.
+    $sizeMenu.on('click', function(e) {
+        e.stopPropagation();
+    });
+
+    $sizeMenu.on('change', '.product-size-checkbox', updateSizeLabel);
+
+    $typeSelect.on('change', filterSizes);
+    filterSizes();
+});
+</script>
 @endsection

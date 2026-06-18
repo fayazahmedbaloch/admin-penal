@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\ProductSize;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -18,6 +17,8 @@ class UpdateDesignRequest extends FormRequest
         return [
             'product_type_id' => 'nullable|exists:product_types,id',
             'product_size_id' => 'nullable|exists:product_sizes,id',
+            'product_size_ids' => 'nullable|array',
+            'product_size_ids.*' => ['required', 'integer', 'exists:product_sizes,id'],
             'title' => [
                 'sometimes',
                 'required',
@@ -38,21 +39,5 @@ class UpdateDesignRequest extends FormRequest
         ];
     }
 
-    public function withValidator($validator)
-    {
-        $validator->after(function ($validator) {
-            $productTypeId = $this->input('product_type_id');
-            $productSizeId = $this->input('product_size_id');
 
-            if ($productTypeId && $productSizeId) {
-                $sizeMatchesType = ProductSize::where('id', $productSizeId)
-                    ->where('product_type_id', $productTypeId)
-                    ->exists();
-
-                if (! $sizeMatchesType) {
-                    $validator->errors()->add('product_size_id', 'Selected size does not belong to the selected product type.');
-                }
-            }
-        });
-    }
 }

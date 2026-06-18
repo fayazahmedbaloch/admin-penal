@@ -11,8 +11,32 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.5.2/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
 
     <style>
+        .size-checkbox {
+            display: inline-flex;
+        }
+
+        .size-checkbox .btn {
+            white-space: nowrap;
+        }
+
+        .size-checkbox input.btn-check:checked + label {
+            background-color: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+
+        .size-checkbox label.btn {
+            padding: 0.35rem 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        select[multiple] {
+            min-height: 220px;
+        }
         :root {
             --sidebar-width: 280px;
             --sidebar-bg: #1e293b;
@@ -808,6 +832,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <script>
         function toggleSidebar() {

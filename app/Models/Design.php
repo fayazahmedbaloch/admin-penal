@@ -14,6 +14,7 @@ class Design extends Model
     protected $fillable = [
         'product_type_id',
         'product_size_id',
+        'product_size_ids',
         'title',
         'image',
         'price',
@@ -28,6 +29,7 @@ class Design extends Model
 
     protected $casts = [
         'price' => 'decimal:2',
+        'product_size_ids' => 'array',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
         'start_date' => 'date',

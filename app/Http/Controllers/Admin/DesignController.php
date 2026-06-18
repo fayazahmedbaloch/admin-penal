@@ -33,6 +33,10 @@ class DesignController extends Controller
         $this->authorize('create', Design::class);
 
         $data = $request->validated();
+        $data['product_size_ids'] = $request->input('product_size_ids', []);
+        if (empty($data['product_size_ids'])) {
+            $data['product_size_ids'] = null;
+        }
 
         // Handle image upload
         if ($request->hasFile('image')) {
@@ -60,6 +64,10 @@ class DesignController extends Controller
         $this->authorize('update', $design);
 
         $data = $request->validated();
+        $data['product_size_ids'] = $request->input('product_size_ids', []);
+        if (empty($data['product_size_ids'])) {
+            $data['product_size_ids'] = null;
+        }
 
         // Handle image upload
         if ($request->hasFile('image')) {

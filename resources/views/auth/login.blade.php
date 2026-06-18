@@ -380,7 +380,7 @@
         <div class="login-container">
             <div class="login-left">
                 <div class="brand-box">
-                    <div class="brand-logo">AB</div>
+                    <!-- <div class="brand-logo">AB</div> -->
                     <div class="brand-text">
                         <img src="{{ asset('logo.png') }}" alt="AirBrush Admin Logo" width="200px" height="80">
 
