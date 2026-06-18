@@ -1,14 +1,14 @@
 @extends('layouts.admin')
 
-@section('title', 'Designs')
-@section('page-title', 'Design Manager')
+@section('title', 'Style Galleries')
+@section('page-title', 'Style Gallery Manager')
 
 @section('content')
 <div class="container-fluid">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4>Designs</h4>
+        <h4>Style Galleries</h4>
         <a href="{{ route('admin.designs.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-lg"></i> New Design
+            <i class="bi bi-plus-lg"></i> New Style Gallery
         </a>
     </div>
 
@@ -59,7 +59,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="9" class="text-center text-muted py-4">No designs found</td>
+                        <td colspan="9" class="text-center text-muted py-4">No style galleries found</td>
                     </tr>
                     @endforelse
                 </tbody>

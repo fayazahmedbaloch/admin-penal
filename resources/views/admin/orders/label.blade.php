@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Order Invoice')
-@section('page-title', 'Print Invoice - Order #' . $order->order_number)
+@section('title', 'Order Receipt')
+@section('page-title', 'Print Receipt - Order #' . $order->order_number)
 
 @section('styles')
 <style>
@@ -12,140 +12,112 @@
     }
 
     .print-actions {
-        max-width: 800px;
+        /* max-width: 800px; */
         margin: 0 auto 15px auto;
         display: flex;
         gap: 10px;
+        justify-content: center;
     }
 
+    /* Receipt layout: ~80mm wide */
     .invoice-wrapper {
-        max-width: 800px;
+        width: 80mm;
+        max-width: 80mm;
         margin: 0 auto;
         background: #ffffff;
-        border: 1px solid #dcdfe4;
+        border: none;
         font-family: Arial, Helvetica, sans-serif;
         color: #1f2937;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        box-shadow: none;
     }
 
     .invoice-header {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        padding: 30px 35px;
-        border-bottom: 4px solid #111827;
+        padding: 10px 12px;
+        border-bottom: none;
     }
 
     .invoice-title h1 {
         margin: 0;
-        font-size: 30px;
+        font-size: 18px;
         font-weight: 800;
         color: #111827;
-        letter-spacing: 1px;
+        letter-spacing: 0.5px;
         text-transform: uppercase;
     }
 
     .invoice-title p {
-        margin: 6px 0 0 0;
-        font-size: 13px;
+        margin: 4px 0 0 0;
+        font-size: 10px;
         color: #6b7280;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
 
     .invoice-meta {
         text-align: right;
-        font-size: 13px;
+        font-size: 11px;
         color: #374151;
     }
 
     .invoice-meta strong {
         display: block;
-        font-size: 18px;
+        font-size: 14px;
         color: #111827;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
     }
 
     .invoice-body {
-        padding: 30px 35px;
+        padding: 10px 12px;
     }
 
-    .section {
-        margin-bottom: 25px;
-    }
-
-    .section-title {
-        font-size: 13px;
-        font-weight: 800;
-        text-transform: uppercase;
-        color: #111827;
-        border-bottom: 1px solid #e5e7eb;
-        padding-bottom: 8px;
-        margin-bottom: 14px;
-        letter-spacing: 0.6px;
-    }
-
-    .info-row {
+    .receipt-row {
         display: flex;
-        gap: 20px;
-        margin-bottom: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
     }
 
-    .info-box {
-        flex: 1;
+    .receipt-card {
+        width: 100%;
         border: 1px solid #e5e7eb;
-        background: #f9fafb;
+        border-radius: 26px;
+        background: #ffffff;
         padding: 14px 16px;
-        min-height: 70px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .receipt-card-half {
+        flex: 1;
+        min-width: 60mm;
     }
 
     .label {
         display: block;
-        font-size: 11px;
+        font-size: 9px;
         font-weight: 700;
         color: #6b7280;
         text-transform: uppercase;
         margin-bottom: 6px;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.3px;
     }
 
     .value {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 700;
         color: #111827;
-        line-height: 1.5;
+        line-height: 1.4;
         word-break: break-word;
-    }
-
-    .invoice-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 5px;
-    }
-
-    .invoice-table th {
-        background: #111827;
-        color: #ffffff;
-        font-size: 12px;
-        text-transform: uppercase;
-        padding: 12px;
-        text-align: left;
-        border: 1px solid #111827;
-    }
-
-    .invoice-table td {
-        padding: 13px 12px;
-        border: 1px solid #e5e7eb;
-        font-size: 14px;
-        font-weight: 600;
-        color: #111827;
-        vertical-align: top;
     }
 
     .color-line {
         display: flex;
         align-items: center;
         gap: 8px;
+        flex-wrap: wrap;
     }
 
     .color-badge {
@@ -153,49 +125,46 @@
         height: 18px;
         border: 1px solid #9ca3af;
         display: inline-block;
+        border-radius: 4px;
     }
 
     .note-box {
-        border: 1px solid #d1d5db;
+        width: 100%;
+        border: 1px solid #e5e7eb;
         background: #ffffff;
         padding: 14px 16px;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         line-height: 1.6;
         color: #111827;
+        border-radius: 26px;
     }
 
     .invoice-footer {
-        padding: 20px 35px;
-        background: #f9fafb;
-        border-top: 1px solid #e5e7eb;
+        padding: 10px 12px 18px 12px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-    }
-
-    .footer-status {
-        font-size: 12px;
-        font-weight: 800;
-        text-transform: uppercase;
+        gap: 10px;
+            border-top: 1px solid #e5e7eb;
         color: #374151;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
 
     .verified {
-        font-size: 13px;
-        font-weight: 800;
+        font-size: 11px;
+        font-weight: 700;
         color: #047857;
         border: 1px solid #a7f3d0;
         background: #ecfdf5;
-        padding: 8px 14px;
-        border-radius: 30px;
+        padding: 6px 12px;
+        border-radius: 999px;
     }
 
     @media print {
         @page {
-            size: A4;
-            margin: 10mm;
+            size: 80mm auto;
+            margin: 4mm;
         }
 
         html,
@@ -218,8 +187,8 @@
             position: absolute !important;
             left: 0 !important;
             top: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
+            width: 80mm !important;
+            max-width: 80mm !important;
             margin: 0 !important;
             box-shadow: none !important;
             border: 1px solid #111827 !important;
@@ -253,15 +222,15 @@
         }
 
         .invoice-header {
-            padding: 22px 25px !important;
+            padding: 8px 10px !important;
         }
 
         .invoice-body {
-            padding: 22px 25px !important;
+            padding: 8px 10px !important;
         }
 
         .invoice-footer {
-            padding: 18px 25px !important;
+            padding: 8px 10px !important;
         }
 
         .info-box {
@@ -273,6 +242,8 @@
             color: #ffffff !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+            font-size: 10px !important;
+            padding: 6px !important;
         }
 
         .verified {
@@ -289,11 +260,11 @@
 
     <div class="no-print print-actions">
         <button type="button" class="btn btn-primary" onclick="window.print()">
-            <i class="bi bi-printer"></i> Print Invoice
+            <i class="bi bi-printer"></i> Print Receipt
         </button>
 
         <a href="{{ route('admin.orders.label.download', $order) }}" class="btn btn-success">
-            <i class="bi bi-download"></i> Download PDF
+            <i class="bi bi-download"></i> Download Receipt PDF
         </a>
 
         <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-secondary">
@@ -305,12 +276,12 @@
 
         <div class="invoice-header">
             <div class="invoice-title">
-                <h1>Invoice</h1>
+                <h1>Receipt</h1>
                 <p>Airbrush Order</p>
             </div>
 
             <div class="invoice-meta">
-                <strong>Order #{{ $label['order_number'] }}</strong>
+                <strong>Receipt #{{ $label['order_number'] }}</strong>
                 <div>{{ $label['created_at'] }}</div>
             </div>
         </div>
@@ -318,89 +289,79 @@
         <div class="invoice-body">
 
             <div class="section">
-                <div class="section-title">Customer Information</div>
+                <!-- <div class="section-title">Customer Information</div> -->
 
-                <div class="info-row">
-                    <div class="info-box">
-                        <span class="label">Customer Name</span>
+                <div class="receipt-row">
+                    <div class="receipt-card receipt-card-half">
+                        <span class="label">Contact Name</span>
                         <div class="value">{{ $label['customer_name'] }}</div>
                     </div>
 
-                    <div class="info-box">
-                        <span class="label">Phone Number</span>
+                    <div class="receipt-card receipt-card-half">
+                        <span class="label">Phone</span>
                         <div class="value">{{ $label['phone_number'] }}</div>
                     </div>
                 </div>
             </div>
 
             <div class="section">
-                <div class="section-title">Order Details</div>
+                <!-- <div class="section-title">Order Details</div> -->
 
-                <table class="invoice-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 30%;">Product Type</th>
-                            <th style="width: 25%;">Product Size</th>
-                            <th style="width: 45%;">Design</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>{{ $label['product_type'] }}</td>
-                            <td>{{ $label['product_size'] }}</td>
-                            <td>{{ $label['design'] }}</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="receipt-row">
+                    <div class="receipt-card receipt-card-half">
+                        <span class="label">Product</span>
+                        <div class="value">{{ $label['product_type'] }}</div>
+                    </div>
+
+                    <div class="receipt-card receipt-card-half">
+                        <span class="label">Size</span>
+                        <div class="value">{{ $label['product_size'] }}</div>
+                    </div>
+                </div>
+
+                <div class="receipt-card">
+                    <span class="label">Style</span>
+                    <div class="value">{{ $label['design'] }}</div>
+                </div>
             </div>
 
             <div class="section">
-                <div class="section-title">Colors</div>
+                <!-- <div class="section-title">Colors</div> -->
 
-                <table class="invoice-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 50%;">Color 1</th>
-                            <th style="width: 50%;">Color 2</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                <div class="color-line">
-                                    <span class="color-badge" style="background-color: {{ strtolower($label['color_1']) }};"></span>
-                                    {{ $label['color_1'] }}
-                                </div>
-                            </td>
+                <div class="receipt-row">
+                    <div class="receipt-card receipt-card-half">
+                        <span class="label">Color 1</span>
+                        <div class="color-line">
+                            <span class="color-badge" style="background-color: {{ strtolower($label['color_1']) }};"></span>
+                            <span class="value">{{ $label['color_1'] }}</span>
+                        </div>
+                    </div>
 
-                            <td>
-                                <div class="color-line">
-                                    <span class="color-badge" style="background-color: {{ strtolower($label['color_2']) }};"></span>
-                                    {{ $label['color_2'] }}
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            @if($label['name_on_product'])
-                <div class="section">
-                    <div class="section-title">Name On Product</div>
-
-                    <div class="note-box">
-                        {{ $label['name_on_product'] }}
+                    <div class="receipt-card receipt-card-half">
+                        <span class="label">Color 2</span>
+                        <div class="color-line">
+                            <span class="color-badge" style="background-color: {{ strtolower($label['color_2']) }};"></span>
+                            <span class="value">{{ $label['color_2'] }}</span>
+                        </div>
                     </div>
                 </div>
-            @endif
+            </div>
 
-            @if($label['special_instructions'])
+            @if($label['name_on_product'] || $label['special_instructions'])
                 <div class="section">
-                    <div class="section-title">Special Instructions</div>
+                    @if($label['name_on_product'])
+                        <div class="receipt-card">
+                            <span class="label">Name on Product</span>
+                            <div class="value">{{ $label['name_on_product'] }}</div>
+                        </div>
+                    @endif
 
-                    <div class="note-box">
-                        {{ $label['special_instructions'] }}
-                    </div>
+                    @if($label['special_instructions'])
+                        <div class="receipt-card" style="margin-top: 10px;">
+                            <span class="label">Special Requests</span>
+                            <div class="value">{{ $label['special_instructions'] }}</div>
+                        </div>
+                    @endif
                 </div>
             @endif
 
@@ -420,11 +381,11 @@
 
     <div class="no-print print-actions" style="margin-top: 15px;">
         <button type="button" class="btn btn-primary" onclick="window.print()">
-            <i class="bi bi-printer"></i> Print Invoice
+            <i class="bi bi-printer"></i> Print Receipt
         </button>
 
         <a href="{{ route('admin.orders.label.download', $order) }}" class="btn btn-success">
-            <i class="bi bi-download"></i> Download PDF
+            <i class="bi bi-download"></i> Download Receipt PDF
         </a>
     </div>
 

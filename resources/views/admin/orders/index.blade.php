@@ -63,7 +63,7 @@
                 <thead class="table-light">
                     <tr>
                         <th>Order #</th>
-                        <th>Design Image</th>
+                        <th>Style Gallery Image</th>
                         <th>Customer</th>
                         <th>Phone</th>
                         <th>Product</th>

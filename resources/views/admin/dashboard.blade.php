@@ -8,7 +8,7 @@
     <div class="row g-3">
         <div class="col-12">
             <div class="row g-3">
-                <div class="col-md-6 col-lg-3">
+                <div class="col-6 col-md-2 col-lg">
                     <div class="stat-card">
                         <div class="icon"><i class="bi bi-clock-history"></i></div>
                         <div class="meta">
@@ -18,7 +18,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-6 col-md-2 col-lg">
                     <div class="stat-card">
                         <div class="icon"><i class="bi bi-gear-fill"></i></div>
                         <div class="meta">
@@ -28,7 +28,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-6 col-md-2 col-lg">
                     <div class="stat-card">
                         <div class="icon"><i class="bi bi-check2-circle"></i></div>
                         <div class="meta">
@@ -38,13 +38,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-6 col-md-2 col-lg">
                     <div class="stat-card">
                         <div class="icon"><i class="bi bi-box-seam"></i></div>
                         <div class="meta">
                             <h6>Picked Up</h6>
                             <h3>{{ $pickedUpOrders ?? 0 }}</h3>
                             <div class="helper">{{ $pickedUpPercentage ?? '0' }}% pickup rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 col-lg">
+                    <div class="stat-card">
+                        <div class="icon"><i class="bi bi-calendar-day"></i></div>
+                        <div class="meta">
+                            <h6>Today</h6>
+                            <h3>{{ $todayOrders ?? 0 }}</h3>
+                            <div class="helper">Orders placed today</div>
                         </div>
                     </div>
                 </div>

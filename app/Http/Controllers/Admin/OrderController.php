@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
+use App\Models\Color;
 use App\Models\Design;
 use App\Models\Order;
+use App\Models\ProductSize;
 use App\Services\OrderService;
 use App\Services\SmsService;
 use Illuminate\Http\Request;
@@ -94,7 +96,10 @@ class OrderController extends Controller
     public function create(): View
     {
         $designs = Design::active()->get();
-        return view('admin.orders.create', compact('designs'));
+        $colors = Color::where('is_active', true)->orderBy('sort_order')->get();
+        $sizes = ProductSize::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('admin.orders.create', compact('designs', 'colors', 'sizes'));
     }
 
     public function store(StoreOrderRequest $request): RedirectResponse
@@ -118,7 +123,10 @@ class OrderController extends Controller
     public function edit(Order $order): View
     {
         $designs = Design::active()->get();
-        return view('admin.orders.edit', compact('order', 'designs'));
+        $colors = Color::where('is_active', true)->orderBy('sort_order')->get();
+        $sizes = ProductSize::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('admin.orders.edit', compact('order', 'designs', 'colors', 'sizes'));
     }
 
     public function update(UpdateOrderRequest $request, Order $order): RedirectResponse

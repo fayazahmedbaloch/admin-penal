@@ -30,10 +30,10 @@
                     <tr>
                         <th>#</th>
                         <th>Order #</th>
+                        <th>Style Gallery</th>
                         <th>Customer</th>
                         <th>Product</th>
                         <th>Size</th>
-                        <th>Design</th>
                         <th>Colors</th>
                         <th>Status</th>
                         <th>Actions</th>
@@ -44,10 +44,16 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td><strong>{{ $order->order_number }}</strong></td>
+                        <td>
+                            @if($order->design && $order->design->image)
+                                <img src="{{ asset($order->design->image) }}" alt="{{ $order->design->title }}" style="width:70px;height:70px;object-fit:cover;border-radius:8px;">
+                            @else
+                                <div style="width:70px;height:70px;background:#f1f1f1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#6c757d;font-size:12px;">No Image</div>
+                            @endif
+                        </td>
                         <td>{{ $order->customer_name }}</td>
                         <td>{{ $order->product_type }}</td>
                         <td>{{ $order->product_size }}</td>
-                        <td>{{ $order->design?->title ?? 'N/A' }}</td>
                         <td>
                             <span class="badge" style="background-color: {{ strtolower($order->color_1) }}; color: white;">{{ $order->color_1 }}</span>
                             <span class="badge" style="background-color: {{ strtolower($order->color_2) }}; color: white;">{{ $order->color_2 }}</span>

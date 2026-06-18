@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Design')
-@section('page-title', 'Edit Design')
+@section('title', 'Edit Style Gallery')
+@section('page-title', 'Edit Style Gallery')
 
 @section('content')
 <div class="container-fluid">
@@ -9,7 +9,7 @@
         <div class="col-lg-8 mx-auto">
             <div class="card">
                 <div class="card-header bg-light">
-                    <h5 class="mb-0">Edit Design</h5>
+                    <h5 class="mb-0">Edit Style Gallery</h5>
                 </div>
                 <div class="card-body">
                     <form method="POST" action="{{ route('admin.designs.update', $design) }}" enctype="multipart/form-data">
@@ -38,11 +38,11 @@
                             <label for="price" class="form-label">Price</label>
                             <div class="input-group">
                                 <select name="currency" id="currency" class="form-select @error('currency') is-invalid @enderror" style="max-width:120px;">
-                                    <option value="INR" @selected(old('currency', $design->currency)=='INR')>₹ INR</option>
-                                    <option value="USD" @selected(old('currency', $design->currency)=='USD')>$ USD</option>
-                                    <option value="EUR" @selected(old('currency', $design->currency)=='EUR')>€ EUR</option>
+                                    <!-- <option value="INR" @selected(old('currency', $design->currency)=='INR')>₹ INR</option> -->
+                                    <option value="USD" @selected(old('currency', $design->currency)=='USD') selected >$ USD</option>
+                                    <!-- <option value="EUR" @selected(old('currency', $design->currency)=='EUR')>€ EUR</option>
                                     <option value="GBP" @selected(old('currency', $design->currency)=='GBP')>£ GBP</option>
-                                    <option value="PKR" @selected(old('currency', $design->currency)=='PKR')>Rs. PKR</option>
+                                    <option value="PKR" @selected(old('currency', $design->currency)=='PKR')>Rs. PKR</option> -->
                                 </select>
                                 <input type="number" step="0.01" min="0" class="form-control @error('price') is-invalid @enderror" id="price" name="price" value="{{ old('price', $design->price) }}">
                             </div>
@@ -97,7 +97,7 @@
                         </div>
 
                         <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">Update Design</button>
+                            <button type="submit" class="btn btn-primary">Update Style Gallery</button>
                             <a href="{{ route('admin.designs.index') }}" class="btn btn-secondary">Cancel</a>
                         </div>
                     </form>

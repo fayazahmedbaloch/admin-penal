@@ -22,4 +22,8 @@ class ProductSize extends Model
     {
         return $this->hasMany(Order::class);
     }
+        public function productType()
+    {
+        return $this->belongsTo(ProductType::class);
+    }
 }

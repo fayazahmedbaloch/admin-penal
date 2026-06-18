@@ -18,10 +18,10 @@ class StoreOrderRequest extends FormRequest
             'customer_name' => 'required|string|max:255',
             'phone_number' => 'required|string|max:20',
             'product_type' => ['required', Rule::in(['Hat', 'Hoodie', 'Sweatshirt', 'Other'])],
-            'product_size' => 'required|string|max:50',
+            'product_size' => ['required', 'string', 'max:50', Rule::exists('product_sizes', 'name')->where('is_active', true)],
             'design_id' => 'nullable|exists:designs,id',
-            'color_1' => 'required|string|max:100',
-            'color_2' => 'required|string|max:100|different:color_1',
+            'color_1' => ['required', 'string', 'max:100', Rule::exists('colors', 'name')->where('is_active', true)],
+            'color_2' => ['required', 'string', 'max:100', Rule::exists('colors', 'name')->where('is_active', true), 'different:color_1'],
             'name_on_product' => 'nullable|string|max:255',
             'special_instructions' => 'nullable|string|max:1000',
         ];

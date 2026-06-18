@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Create Design')
-@section('page-title', 'Create New Design')
+@section('title', 'Create New Style Gallery')
+@section('page-title', 'Create New Style Gallery')
 
 @section('content')
 <div class="container-fluid">
@@ -9,7 +9,7 @@
         <div class="col-lg-8 mx-auto">
             <div class="card">
                 <div class="card-header bg-light">
-                    <h5 class="mb-0">Design Form</h5>
+                    <h5 class="mb-0">Style Gallery Form</h5>
                 </div>
                 <div class="card-body">
                     <form method="POST" action="{{ route('admin.designs.store') }}" enctype="multipart/form-data">
@@ -37,11 +37,11 @@
                             <label for="price" class="form-label">Price</label>
                             <div class="input-group">
                                 <select name="currency" id="currency" class="form-select @error('currency') is-invalid @enderror" style="max-width:120px;">
-                                    <option value="INR" @selected(old('currency')=='INR')>₹ INR</option>
-                                    <option value="USD" @selected(old('currency')=='USD')>$ USD</option>
-                                    <option value="EUR" @selected(old('currency')=='EUR')>€ EUR</option>
+                                    <!-- <option value="INR" @selected(old('currency')=='INR')>₹ INR</option> -->
+                                    <option value="USD" @selected(old('currency')=='USD') selected>$ USD</option>
+                                    <!-- <option value="EUR" @selected(old('currency')=='EUR')>€ EUR</option>
                                     <option value="GBP" @selected(old('currency')=='GBP')>£ GBP</option>
-                                    <option value="PKR" @selected(old('currency')=='PKR')>Rs. PKR</option>
+                                    <option value="PKR" @selected(old('currency')=='PKR')>Rs. PKR</option> -->
                                 </select>
                                 <input type="number" step="0.01" min="0" class="form-control @error('price') is-invalid @enderror" id="price" name="price" value="{{ old('price') }}">
                             </div>

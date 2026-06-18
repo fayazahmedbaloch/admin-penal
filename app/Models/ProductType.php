@@ -21,4 +21,8 @@ class ProductType extends Model
     {
         return $this->hasMany(Design::class);
     }
+    public function sizes()
+{
+    return $this->hasMany(ProductSize::class);
+}
 }

@@ -30,8 +30,8 @@
                     <hr>
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <h6 class="text-muted">Design & Colors</h6>
-                            <p class="mb-1"><strong>Design:</strong> {{ $order->design?->title ?? 'None' }}</p>
+                            <h6 class="text-muted">Style Gallery & Colors</h6>
+                            <p class="mb-1"><strong>Style Gallery:</strong> {{ $order->design?->title ?? 'None' }}</p>
                             <p class="mb-1"><strong>Color 1:</strong> <span class="badge" style="background-color: {{ strtolower($order->color_1) }}; color: white;">{{ $order->color_1 }}</span></p>
                             <p class="mb-1"><strong>Color 2:</strong> <span class="badge" style="background-color: {{ strtolower($order->color_2) }}; color: white;">{{ $order->color_2 }}</span></p>
                         </div>
@@ -39,13 +39,8 @@
                             <h6 class="text-muted">Additional Info</h6>
                             <p class="mb-1"><strong>Name on Product:</strong> {{ $order->name_on_product ?? 'N/A' }}</p>
                             <p class="mb-1"><strong>Special Instructions:</strong> {{ $order->special_instructions ?? 'None' }}</p>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <h6 class="text-muted">Timeline</h6>
-                            <p class="mb-1"><strong>Created:</strong> {{ $order->created_at->format('M d, Y H:i') }}</p>
+                            
+                            <p class="mb-1"><strong>Order Created:</strong> {{ $order->created_at->format('M d, Y H:i') }}</p>
                             @if($order->started_at)
                             <p class="mb-1"><strong>Started:</strong> {{ $order->started_at->format('M d, Y H:i') }}</p>
                             @endif
@@ -56,11 +51,18 @@
                             <p class="mb-1"><strong>Picked Up:</strong> {{ $order->picked_up_at->format('M d, Y H:i') }}</p>
                             @endif
                         </div>
+                    </div>
+                    <!-- <hr> -->
+                    <!-- <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Timeline</h6>
+                            
+                        </div>
                         <div class="col-md-6">
                             <h6 class="text-muted">User</h6>
                             <p class="mb-1"><strong>Created By:</strong> {{ $order->createdBy?->name ?? 'Mobile App' }}</p>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
 
