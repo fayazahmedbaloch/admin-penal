@@ -202,7 +202,15 @@ class OrderApiController extends Controller
 
     public function getStatus(string $order_number): JsonResponse
     {
-        $order = Order::where('order_number', $order_number)->firstOrFail();
+        $order = Order::where('order_number', $order_number)->first();
+
+        if (! $order) {
+            return response()->json([
+                'success' => false,
+                'message' => 'We could not find an order with that number. Please check the order number and try again, or contact support for assistance.',
+                'data' => null,
+            ], 404);
+        }
 
         return response()->json([
             'success' => true,
@@ -229,15 +237,19 @@ class OrderApiController extends Controller
     private function getStatusMessage(Order $order): string
     {
         return match ($order->status) {
-            'pending' => "Your order #{$order->order_number} has been received and is awaiting production. We'll start working on it soon!",
-            'in_production' => "Your order #{$order->order_number} is now in production. Our team is carefully crafting your custom design.",
-            'completed' => "Your order #{$order->order_number} is complete and ready for pickup!",
-            'picked_up' => "Thank you! Your order #{$order->order_number} has been picked up. We hope you love your custom creation!",
-            'cancelled' => "Your order #{$order->order_number} has been cancelled.",
-            default => "Your order #{$order->order_number} status is being updated."
+            'pending' => "Your order #{$order->order_number} has been successfully received and is currently awaiting production. We will begin processing it shortly.",
+
+            'in_production' => "Your order #{$order->order_number} is now in production. Our team is carefully preparing your custom design to ensure the highest quality.",
+
+            'completed' => "Great news! Your order #{$order->order_number} has been completed and is ready for pickup at your convenience.",
+
+            'picked_up' => "Your order #{$order->order_number} is now ready for pickup. You may collect it from our store at your convenience. Thank you for choosing us!",
+
+            'cancelled' => "Unfortunately, your order #{$order->order_number} has been cancelled. Reason: {$order->cancel_reason}. If you have any questions or would like to discuss alternative options, please contact our support team.",
+
+            default => "The status of your order #{$order->order_number} has been updated. Please check your order details for the latest information.",
         };
     }
-
     private function createStatusHistory(
         int $orderId,
         ?string $oldStatus,
